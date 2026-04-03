@@ -1,20 +1,21 @@
 import app from 'flarum/forum/app';
-import Modal, { IInternalModalAttrs } from 'flarum/common/components/Modal';
+import { IFormModalAttrs } from 'flarum/common/components/FormModal';
+import FormModal from 'flarum/common/components/FormModal';
 import Button from 'flarum/common/components/Button';
 import Discussion from 'flarum/common/models/Discussion';
 import Post from 'flarum/common/models/Post';
 import User from 'flarum/common/models/User';
-import avatar from 'flarum/common/helpers/avatar';
+import Avatar from 'flarum/common/components/Avatar';
 import username from 'flarum/common/helpers/username';
 import SearchState from 'flarum/forum/states/SearchState';
 import Switch from 'flarum/common/components/Switch';
 import UserSearch from './UserSearch';
 
-interface UpdateAuthorModalAttrs extends IInternalModalAttrs {
+interface UpdateAuthorModalAttrs extends IFormModalAttrs {
   related: Discussion | Post;
 }
 
-export default class UpdateAuthorModal extends Modal<UpdateAuthorModalAttrs> {
+export default class UpdateAuthorModal extends FormModal<UpdateAuthorModalAttrs> {
   user!: User | null;
   createdAt?: string;
   editedAt!: string;
@@ -102,7 +103,9 @@ export default class UpdateAuthorModal extends Modal<UpdateAuthorModalAttrs> {
                     className: 'Button Button--icon Button--link RemoveUserButton',
                   })
                 : null,
-              avatar(this.user),
+              Avatar.component({
+                user: this.user,
+              }),
               username(this.user),
             ]),
             UserSearch.component({

@@ -1,7 +1,7 @@
 import app from 'flarum/admin/app';
 
 app.initializers.add('clarkwinkelmann-author-change', () => {
-  app.extensionData
+  app.registry
     .for('clarkwinkelmann-author-change')
     .registerPermission(
       {
